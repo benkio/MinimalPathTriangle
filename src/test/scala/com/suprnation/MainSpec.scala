@@ -1,7 +1,7 @@
-package com.suprnation
+package com.benkio
 
 import munit.ScalaCheckSuite
-import org.scalacheck.Prop._
+import org.scalacheck.Prop.*
 
 class MainSpec extends ScalaCheckSuite {
 

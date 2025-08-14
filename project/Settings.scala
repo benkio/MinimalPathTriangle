@@ -1,4 +1,5 @@
 import sbt.*
+import sbtassembly.AssemblyPlugin.autoImport.*
 
 import Dependencies.*
 import Keys.*
@@ -6,8 +7,8 @@ import Keys.*
 object Settings {
 
   lazy val settings = Seq(
-    name                     := "suprnation-test",
-    organization             := "com.suprnation",
+    name                     := "triangle-path",
+    organization             := "com.benkio",
     version                  := "0.0.1",
     scalaVersion             := "3.7.2",
     publishMavenStyle        := true,
@@ -19,5 +20,14 @@ object Settings {
     fork                   := true,
     Test / publishArtifact := false,
     libraryDependencies    := RootDependencies
+  )
+
+  lazy val assemblySettings = Seq(
+    assembly / assemblyJarName       := name.value + ".jar",
+    assembly / assemblyMergeStrategy := {
+      case PathList("META-INF", xs @ _*) => MergeStrategy.discard
+      case "application.conf"            => MergeStrategy.concat
+      case x                             => MergeStrategy.first
+    }
   )
 }

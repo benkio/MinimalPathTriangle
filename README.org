@@ -1,8 +1,42 @@
-* Suprnation Take Home Test
+* Triangle Path
 
-** Requirements
+** Problem Description
+
+Given a triangle in input, see the input section below for details, compute the minimal path.
+There will only be one minimal path.
+The solution should be capable of producing the correct answer for 500-row triangle.
+
+#+caption: Example of a tree
+[[file:./docs/treeExample.png]]
+
+*** Glossary
+
+- Triangle Path :: is a sequence of adjacent nodes, one from each row, starting from the top.
+- Minimal Path :: is defined as one whose sum of values in its nodes is no greater than for any other path through the triangle.
+
 *** Input
+
+The input should be through command line as follows:
+
+#+begin_src sh
+  $ cat << EOF | java MinTrianglePath
+> 7
+> 6 3
+> 3 8 5
+> 11 2 10 9
+> EOF
+#+end_src
+
+In the tests however there are 2 separate files that could be used for checking if the solution is correct
+
 *** Output
+
+The expected output/result from previous input should be:
+
+#+begin_src sh
+  Minimal path is: 7 + 6 + 3 + 2 = 18
+#+end_src
+
 ** Compile
 
 #+begin_src sh
@@ -19,9 +53,26 @@
 #+begin_src sh
   sbt test
 #+end_src
+** Validate
+
+You can use ~validate~ alias command to chain several commands and ensure the project is well formatted and covered
+
+#+begin_src sh
+  sbt validate
+#+end_src
+
+** Pack
+
+In order to pack the file into a Jar used
+
+#+begin_src sh
+  sbt assembly
+#+end_src
 
 ** Run
 
+Before running be sure to have generated the jar file with ~sbt assembly~
+
 #+begin_src sh
-  sbt run
+  cat << EOF | java -jar target/scala-3.7.2/trianglePath.jar
 #+end_src
