@@ -1,21 +1,16 @@
 package com.benkio.trianglepath
 
-import cats.effect.IO
-import cats.effect.Resource
+
 import org.scalacheck.Gen
 import weaver.*
 import weaver.scalacheck.*
 
-import scala.io.Source
+
 
 import Generators.*
+import TestCases.*
 
 object TriangleReaderSpec extends SimpleIOSuite with Checkers {
-
-  val smallTestFile =
-    Resource.make(IO(Source.fromURL(getClass.getResource("/data_small.txt"))))(source => IO(source.close()))
-  val bigTestFile =
-    Resource.make(IO(Source.fromURL(getClass.getResource("/data_big.txt"))))(source => IO(source.close()))
 
   test("Ensure a valid input is parsed correctly") {
     forall(validTriangleInputGen) { validTriangleInput =>
@@ -34,19 +29,21 @@ object TriangleReaderSpec extends SimpleIOSuite with Checkers {
       TriangleReader
         .parseTree(smallTestFileInput.getLines.toList)
         .attempt
-        .map(result => {
-          expect(result.isRight) &&
-          expect.same(result.getOrElse(Map.empty).size, 1275) // We know the number of values
-        })
+        .map(result =>
+          matches(result) { case Right(resultMap) =>
+            expect.same(resultMap.size, 1275) // We know the number of values
+          }
+        )
     ) >>
       bigTestFile.use(smallTestFileInput =>
         TriangleReader
           .parseTree(smallTestFileInput.getLines.toList)
           .attempt
-          .map(result => {
-            expect(result.isRight) &&
-            expect.same(result.getOrElse(Map.empty).size, 2001000) // We know the number of values
-          })
+          .map(result =>
+            matches(result) { case Right(resultMap) =>
+              expect.same(resultMap.size, 2001000) // We know the number of values
+            }
+          )
       )
   }
 }
