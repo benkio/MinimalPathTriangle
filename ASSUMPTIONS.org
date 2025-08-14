@@ -30,3 +30,7 @@ Input should be accepted in the same exact way with minor changes. Therefore I n
 As we will have to handle multiple input lines this seems a perfect fit for the fs2 package. It will allow me to easily collect the input into a list and perform some sanity operation to is as:
 - Trimming whitespaces
 - convert each new line into a list of values
+
+** #5 Assumption on Input
+
+I assume the input will always start with at least 1 element and have all the following elements until the end empty line (EOF), as observed in all the given examples. If there's time left I can consider shortest next lines and treat them as empty nodes.

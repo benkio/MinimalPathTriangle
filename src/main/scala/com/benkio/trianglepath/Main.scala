@@ -18,6 +18,8 @@ object Main extends IOApp {
         .takeWhile(_.nonEmpty)
         .compile
         .toList
-      _ <- logger.info(s"[TrianglePath] received Input $rawInputLines")
+      _    <- logger.info(s"[TrianglePath] received Input $rawInputLines")
+      tree <- TriangleReader.parseTree(rawInputLines)
+      _    <- IO.println(tree)
     yield ExitCode.Success
 }

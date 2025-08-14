@@ -1,4 +1,4 @@
-package com.suprnation.trianglepath
+package com.benkio.trianglepath
 
 import org.scalacheck.Gen
 // import cats.implicits.*
@@ -9,6 +9,5 @@ object Generators:
   val validTriangleInputGen: Gen[List[String]] =
     for {
       numOfLayers <- Gen.posNum[Int]
-      _ = println(s"[Generators] numOfLayers: ${numOfLayers}") 
-      layers <- Gen.sequence((1 to numOfLayers).toList.map(n => Gen.listOfN[Int](n, Gen.posNum[Int]).map(_.toString)))
+      layers <- Gen.sequence((1 to numOfLayers).toList.map(n => Gen.listOfN[Int](n, Gen.posNum[Int]).map(_.mkString(" "))))
     } yield layers.asScala.toList
