@@ -18,9 +18,9 @@ object Main extends IOApp {
         .takeWhile(_.nonEmpty)
         .compile
         .toList
-      _    <- logger.info(s"[TrianglePath] received Input $rawInputLines")
-      tree <- TriangleReader.parseTree(rawInputLines)
-      minimumPath = MinimumPathSearch.search(tree)
-      _ <- IO.println(minimumPath)
+      _           <- logger.debug(s"[TrianglePath] received Input $rawInputLines")
+      tree        <- TriangleReader.parseTree(rawInputLines)
+      minimumPath <- MinimumPathSearch.search(tree)
+      _           <- IO.println(s"""Minimal path is: ${minimumPath.mkString(" + ")} = ${minimumPath.sum}""")
     yield ExitCode.Success
 }

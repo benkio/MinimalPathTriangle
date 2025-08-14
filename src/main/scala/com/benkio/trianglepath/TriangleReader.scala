@@ -2,6 +2,7 @@ package com.benkio.trianglepath
 
 import cats.effect.IO
 import cats.implicits.*
+import org.typelevel.log4cats.Logger
 
 object TriangleReader:
 
@@ -14,9 +15,10 @@ object TriangleReader:
           None
         )
 
-  def parseTree(treeLines: List[String]): IO[Map[(Int, Int), Int]] =
+  def parseTree(treeLines: List[String])(using logger: Logger[IO]): IO[Map[(Int, Int), Int]] =
     val inputSplitted = treeLines.map(_.split(' ').toList)
     for
+      _                               <- logger.debug("[TriangleReader] Start Parsing input: Validation Stage")
       validatedInput: List[List[Int]] <- inputSplitted.traverse(layers =>
         layers.traverse(value => IO(value.toInt).adaptError(e => InvalidInput.NonNumericValue(value, e)))
       )
@@ -26,6 +28,7 @@ object TriangleReader:
           .foldLeft((0, true)) { case ((previousLength, test), value) => (value, test && previousLength == value - 1) }
           ._2
       )(InvalidInput.WrongNumberOfElements)
+      _ <- logger.debug("[TriangleReader] Input to Tree")
       tree = validatedInput.zipWithIndex.flatMap { case (line, y) =>
         line.zipWithIndex.map { case (value, x) => ((x, y), value) }
       }.toMap

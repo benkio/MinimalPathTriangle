@@ -18,7 +18,8 @@ object Dependencies {
     val catsCore         = "org.typelevel"         %% "cats-core"         % versions.cats
     val catsEffect       = "org.typelevel"         %% "cats-effect"       % versions.catsEffectVersion
     val fs2Core          = "co.fs2"                %% "fs2-core"          % versions.fs2
-    val log4cats         = "org.typelevel"         %% "log4cats-slf4j"    % versions.log4cats
+    val log4catsSlf4j    = "org.typelevel"         %% "log4cats-slf4j"    % versions.log4cats
+    val log4catsNoop     = "org.typelevel"         %% "log4cats-noop"     % versions.log4cats
     val pureConfig       = "com.github.pureconfig" %% "pureconfig"        % versions.pureConfig
     val pureConfigCore   = "com.github.pureconfig" %% "pureconfig-core"   % versions.pureConfig
     val slf4jApi         = "org.slf4j"              % "slf4j-api"         % versions.slf4j
@@ -32,7 +33,8 @@ object Dependencies {
       libs.catsCore,
       libs.catsEffect,
       libs.fs2Core,
-      libs.log4cats,
+      libs.log4catsSlf4j,
+      libs.log4catsNoop,
       libs.pureConfigCore,
       libs.slf4jApi,
       libs.slf4jSimple,

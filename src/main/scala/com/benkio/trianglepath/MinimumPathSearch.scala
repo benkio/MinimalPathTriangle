@@ -2,24 +2,28 @@ package com.benkio.trianglepath
 
 import cats.effect.kernel.Ref
 import cats.effect.IO
+import org.typelevel.log4cats.Logger
 
 object MinimumPathSearch:
 
   type VisitedMap = Map[(Int, Int), List[Int]]
 
-  def search(tree: Map[(Int, Int), Int]): IO[List[Int]] =
+  def search(tree: Map[(Int, Int), Int])(using logger: Logger[IO]): IO[List[Int]] =
     val initialIndex = (0, 0)
     for
+      _          <- logger.debug("[MinimumPathSearch] Start Searching the Minimum Path")
       visitedRef <- Ref.of[IO, VisitedMap](Map.empty)
       _          <- searchAtIndex(initialIndex, tree, visitedRef)
       visitedMap <- visitedRef.get
     yield visitedMap(initialIndex)
 
-  private def searchAtIndex(index: (Int, Int), tree: Map[(Int, Int), Int], visitedRef: Ref[IO, VisitedMap]): IO[Unit] =
+  private def searchAtIndex(index: (Int, Int), tree: Map[(Int, Int), Int], visitedRef: Ref[IO, VisitedMap])(using
+      logger: Logger[IO]
+  ): IO[Unit] =
     visitedRef.get.flatMap(visited =>
       visited
         .get(index)
-        .map(_ => IO.unit)
+        .map(_ => logger.debug(s"[MinimumPathSearch] Value at index $index memoized"))
         .getOrElse(innerSearchAtIndex(index, tree, visitedRef))
     )
 
@@ -27,7 +31,7 @@ object MinimumPathSearch:
       index: (Int, Int),
       tree: Map[(Int, Int), Int],
       visitedRef: Ref[IO, VisitedMap]
-  ): IO[Unit] =
+  )(using logger: Logger[IO]): IO[Unit] =
     tree
       .get(index)
       .map(value => {
@@ -35,11 +39,13 @@ object MinimumPathSearch:
         val leftIndex        = (indexX, indexY + 1)
         val rightIndex       = (indexX + 1, indexY + 1)
         for
-          _       <- searchAtIndex(leftIndex, tree, visitedRef)
-          _       <- searchAtIndex(rightIndex, tree, visitedRef)
+          _ <- logger.debug(s"[MinimumPathSearch] Computing Subtree Minimum Path at index $leftIndex and $rightIndex")
+          _ <- searchAtIndex(leftIndex, tree, visitedRef)
+          _ <- searchAtIndex(rightIndex, tree, visitedRef)
           visited <- visitedRef.get
           leftMinimumPath  = visited.get(leftIndex).getOrElse(List.empty)
           rightMinimumPath = visited.get(rightIndex).getOrElse(List.empty)
+          _ <- logger.debug(s"[MinimumPathSearch] Updating Minimum Path for index $index")
           _ <- visitedRef.update(v =>
             if leftMinimumPath.sum <= rightMinimumPath.sum then {
               v + ((index, value :: leftMinimumPath))
@@ -49,5 +55,8 @@ object MinimumPathSearch:
           )
         yield ()
       })
-      .getOrElse(visitedRef.update(visited => visited + ((index, List.empty))))
+      .getOrElse(
+        logger.debug(s"[MinimumPathSearch] value at index $index not found in the tree") >> visitedRef
+          .update(visited => visited + ((index, List.empty)))
+      )
 end MinimumPathSearch

@@ -1,14 +1,12 @@
 package com.benkio.trianglepath
 
-
 import org.scalacheck.Gen
 import weaver.*
 import weaver.scalacheck.*
 
-
-
 import Generators.*
 import TestCases.*
+import TestCases.given
 
 object TriangleReaderSpec extends SimpleIOSuite with Checkers {
 

@@ -1,14 +1,13 @@
 package com.benkio.trianglepath
 
 import cats.effect.IO
-
 import weaver.*
 import weaver.scalacheck.*
 
 import scala.concurrent.duration.*
 
-
 import TestCases.*
+import TestCases.given
 
 object MinimumPathSerachSpec extends SimpleIOSuite with Checkers {
 
