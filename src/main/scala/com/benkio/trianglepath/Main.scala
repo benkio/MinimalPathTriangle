@@ -20,6 +20,7 @@ object Main extends IOApp {
         .toList
       _    <- logger.info(s"[TrianglePath] received Input $rawInputLines")
       tree <- TriangleReader.parseTree(rawInputLines)
-      _    <- IO.println(tree)
+      minimumPath = MinimumPathSearch.search(tree)
+      _ <- IO.println(minimumPath)
     yield ExitCode.Success
 }

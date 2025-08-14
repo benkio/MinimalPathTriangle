@@ -34,3 +34,7 @@ As we will have to handle multiple input lines this seems a perfect fit for the 
 ** #5 Assumption on Input
 
 I assume the input will always start with at least 1 element and have all the following elements until the end empty line (EOF), as observed in all the given examples. If there's time left I can consider shortest next lines and treat them as empty nodes.
+
+** #6 Validated Input
+
+While computing the folding I assume the input is well formatted and If I don't find a value it means I've reached the end of the tree (out of bound) or it is just missing the value. I see how this can be dangerous if for some reason I'm not at the boundaries of the collection. Later on a check can be introduced, and relative error handling.
