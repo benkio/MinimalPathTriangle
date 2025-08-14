@@ -25,9 +25,10 @@ object Settings {
   lazy val assemblySettings = Seq(
     assembly / assemblyJarName       := name.value + ".jar",
     assembly / assemblyMergeStrategy := {
-      case PathList("META-INF", xs @ _*) => MergeStrategy.discard
-      case "application.conf"            => MergeStrategy.concat
-      case x                             => MergeStrategy.first
+      case PathList("META-INF", xs @ _*) if xs.exists(_.contains("slf4j")) => MergeStrategy.first
+      case PathList("META-INF", xs @ _*)                                   => MergeStrategy.discard
+      case "application.conf"                                              => MergeStrategy.concat
+      case x                                                               => MergeStrategy.first
     }
   )
 }

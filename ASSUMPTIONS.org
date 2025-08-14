@@ -27,6 +27,6 @@ Input should be accepted in the same exact way with minor changes. Therefore I n
 
 ** #4 - Reading Input
 
-As we will have to handle multiple input lines this seems a perfect fit for the fs2.io package. It will allow me to easily collect the input into a list and perform some sanity operation to is as:
+As we will have to handle multiple input lines this seems a perfect fit for the fs2 package. It will allow me to easily collect the input into a list and perform some sanity operation to is as:
 - Trimming whitespaces
 - convert each new line into a list of values

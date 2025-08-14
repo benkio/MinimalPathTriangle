@@ -1,6 +1,6 @@
 // GLOBAL SETTINGS
 
-name                     := "trianglePath"
+name                     := "trianglepath"
 organization             := "com.benkio"
 ThisBuild / scalaVersion := "3.7.2"
 ThisBuild / scalacOptions ++= Seq("-java-output-version", "21")

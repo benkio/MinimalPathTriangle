@@ -74,5 +74,5 @@ In order to pack the file into a Jar used
 Before running be sure to have generated the jar file with ~sbt assembly~
 
 #+begin_src sh
-  cat << EOF | java -jar target/scala-3.7.2/trianglePath.jar
+  cat << EOF | java -jar target/scala-3.7.2/trianglepath.jar
 #+end_src
