@@ -7,7 +7,7 @@ There will only be one minimal path.
 The solution should be capable of producing the correct answer for 500-row triangle.
 
 #+caption: Example of a tree
-[[file:./docs/treeExample.png]]
+[[file:./docs/TreeExample.png]]
 
 *** Glossary
 
